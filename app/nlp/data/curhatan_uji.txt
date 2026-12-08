@@ -1,0 +1,37 @@
+# Data uji terpisah, sengaja ditulis dengan gaya berantakan (singkatan, typo, tanpa kata emosi jelas).
+# Dipakai untuk memperkirakan kinerja pada teks yang lebih nyata. Format: label|kalimat
+senang|yeayy akhirnya liburan!! gak sabar bgt pengen cepet2 berangkat
+senang|tdi dpt kabar baik bgt, mood langsung naik drastis
+senang|lagi berbunga-bunga nih, semuanya terasa indah
+senang|alhamdulillah akhirnya lulus juga, senengnya gak ketulungan
+senang|hari ini ketawa mulu bareng anak-anak kos, seru parah
+netral|cuma mau ngabarin hari ini ya begitu-begitu aja
+netral|abis kelas langsung pulang trs nyuci, gitu doang
+netral|lagi duduk di taman, ngeliatin orang lewat
+netral|ga ada yg istimewa hari ini, biasa aja
+netral|tadi sarapan roti terus ngerjain laporan sebentar
+bingung|gatau deh mau lanjut s2 apa ngga, mikir mulu gak ketemu jawabannya
+bingung|aku bingung bgt sama diriku sendiri, maunya apa sih
+bingung|galau milih antara dua kampus ini, semuanya ada plus minusnya
+bingung|gak ngerti kenapa dia tiba2 cuek, aku jadi ragu
+bingung|harus ngapain ya setelah ini, buntu banget arah hidupku
+lelah|ya ampun capek bgt hari ini, pengen langsung tidur
+lelah|badanku udah gak kuat, seminggu penuh lembur terus
+lelah|males ngapa2in, energi abis total
+lelah|rasanya burnout parah, semua terasa berat
+lelah|ngantuk lemes sepanjang hari padahal udah tidur
+cemas|deg2an bgt besok sidang, takut gak lulus
+cemas|gelisah dari tadi, perasaan gak enak terus
+cemas|overthinking parah, takut semua rencanaku berantakan
+cemas|takut banget hasil tesnya jelek, gak bisa tenang
+cemas|kepikiran terus gimana kalo aku gagal lagi
+sedih|nangis lagi malem ini, kangen bgt sama dia
+sedih|ngerasa sendirian banget, gak ada yg ngerti
+sedih|hatiku sakit banget, udah gak ada harapan sama dia
+sedih|kecewa berat sama diri sendiri, rasanya pengen nangis terus
+sedih|sedih bgt kehilangan sahabat terbaikku
+marah|kesel parah sama dia, bikin emosi aja!!
+marah|gila ya, seenaknya banget ngatur2 aku, jengkel bgt
+marah|sumpah dongkol bgt dibohongin lagi
+marah|aku marah bgt gara2 diperlakuin gak adil kayak gini
+marah|bete banget sama sikapnya, pengen teriak rasanya

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodPal — Admin Dashboard</title>
+  <style>
+    :root {
+      --bg-dark: #121417;
+      --bg-card: rgba(36, 19, 23, 0.72);
+      --burgundy-dasar: #7A1F2B;
+      --burgundy-terang: #A63446;
+      --burgundy-lembut: rgba(122, 31, 43, 0.28);
+      --primary: #E5A93C;
+      --sage: #7EA28A;
+      --emerald: #5DB889;
+      --terracotta: #D67280;
+      --text-white: #F3EFEA;
+      --text-secondary: #D1CAC2;
+      --text-muted: #8E877E;
+      --text-dark: #1E1B18;
+      --border-soft: rgba(243, 239, 234, 0.08);
+      --border-burgundy: rgba(166, 52, 70, 0.32);
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg-dark); color: var(--text-white); min-height: 100vh; overflow-x: hidden; }
+
+    /* Ambient Background */
+    .ambient-layer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background: linear-gradient(180deg, rgba(61, 15, 23, 0.55) 0%, #121417 45%, #121417 100%);
+    }
+    .breathing-ring {
+      position: absolute; top: 18%; left: 54%; width: 420px; height: 420px; margin-left: -210px;
+      border-radius: 50%; border: 1px solid rgba(229, 169, 60, 0.16);
+      animation: breatheRing 8s ease-in-out infinite;
+    }
+    .orb-besar {
+      position: absolute; top: 6%; right: 6%; width: 380px; height: 380px; border-radius: 50%;
+      background: rgba(229, 169, 60, 0.07); filter: blur(70px);
+      animation: floatOrb1 11s ease-in-out infinite alternate;
+    }
+    .orb-kecil {
+      position: absolute; bottom: 8%; left: 16%; width: 340px; height: 340px; border-radius: 50%;
+      background: rgba(166, 52, 70, 0.14); filter: blur(70px);
+      animation: floatOrb2 13s ease-in-out infinite alternate;
+    }
+    .particle {
+      position: absolute; bottom: -10px; border-radius: 50%; background: rgba(229, 169, 60, 0.45);
+      animation: riseParticle linear infinite;
+    }
+
+    @keyframes breatheRing { 0%, 100% { transform: scale(0.88); opacity: 0.12; } 50% { transform: scale(1.15); opacity: 0.28; } }
+    @keyframes floatOrb1 { 0% { transform: translate(-20px, -15px); } 100% { transform: translate(30px, 20px); } }
+    @keyframes floatOrb2 { 0% { transform: translate(25px, 15px); } 100% { transform: translate(-25px, -25px); } }
+    @keyframes riseParticle {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      25% { opacity: 0.6; }
+      75% { opacity: 0.55; }
+      100% { transform: translateY(-85vh) scale(1.15); opacity: 0; }
+    }
+    @keyframes palFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes munculNaik { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .pal-float { animation: palFloat 3.4s ease-in-out infinite; }
+    .muncul { animation: munculNaik 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .glass-card {
+      background: var(--bg-card); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-burgundy); border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s;
+    }
+
+    button {
+      padding: 10px 16px; border-radius: 12px; border: none; font-weight: 700;
+      cursor: pointer; font-size: 13px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, opacity 0.2s;
+    }
+    button:hover { transform: translateY(-1.5px); }
+    button:active { transform: scale(0.94); }
+
+    .btn-gold { background: linear-gradient(135deg, var(--primary), #D4962D); color: var(--text-dark); }
+    .btn-soft { background: var(--burgundy-lembut); border: 1px solid var(--border-burgundy); color: var(--text-white); }
+    .btn-danger { background: rgba(214, 114, 128, 0.14); border: 1px solid rgba(214, 114, 128, 0.32); color: #F3B4B9; }
+
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border-soft);
+      background: rgba(18, 20, 23, 0.85); color: var(--text-white); margin-bottom: 12px; font-size: 13.5px; outline: none;
+    }
+    input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 30px #16181C inset !important;
+      -webkit-text-fill-color: var(--text-white) !important;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+    .login-wrap { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-box { width: 100%; max-width: 390px; padding: 30px; }
+
+    /* Layout & Collapsible Sidebar ala Video */
+    .layout {
+      position: relative; z-index: 1; display: flex; min-height: 100vh;
+      padding: 18px; gap: 18px; max-width: 1440px; margin: 0 auto;
+    }
+    .sidebar {
+      width: 235px; flex-shrink: 0; padding: 20px 14px;
+      display: flex; flex-direction: column; gap: 6px;
+      position: sticky; top: 18px; height: calc(100vh - 36px);
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), padding 0.32s ease;
+    }
+    .sidebar.collapsed { width: 76px; padding: 20px 11px; }
+    .sidebar.collapsed .hide-collapsed { display: none; }
+    .sidebar.collapsed .nav-btn { justify-content: center; padding: 12px 0; }
+    .sidebar.collapsed .brand-row { justify-content: center; }
+
+    .toggle-sidebar-btn {
+      position: absolute; right: -13px; top: 28px; width: 26px; height: 26px;
+      border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center;
+      background: #2D161C; border: 1px solid var(--border-burgundy); color: var(--primary);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35); z-index: 5;
+    }
+    .sidebar.collapsed .toggle-sidebar-btn svg { transform: rotate(180deg); }
+
+    .brand-row { display: flex; align-items: center; gap: 10px; padding: 4px 6px; margin-bottom: 14px; }
+    .nav-btn {
+      text-align: left; background: transparent; color: var(--text-secondary);
+      padding: 11px 13px; border-radius: 13px; display: flex; align-items: center; gap: 11px;
+      font-weight: 600;
+    }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-white); }
+    .nav-btn.active { background: var(--primary); color: var(--text-dark); font-weight: 700; }
+
+    .main { flex: 1; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; gap: 12px; }
+    .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 99px; background: rgba(126, 162, 138, 0.14); font-size: 12px; color: var(--sage); font-weight: 600; }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+
+    .hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; }
+    .hero-banner { padding: 24px; background: linear-gradient(135deg, rgba(74, 21, 32, 0.72), rgba(31, 20, 24, 0.72)); display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .hero-mini-stats { display: flex; gap: 26px; margin-top: 18px; }
+    .ring-wrap { position: relative; width: 106px; height: 106px; flex-shrink: 0; }
+    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
+
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .stat-card { padding: 18px 20px; }
+    .stat-num { font-size: 26px; font-weight: 800; color: var(--text-white); margin: 6px 0 2px; }
+
+    .mood-bar-row { margin-bottom: 13px; }
+    .mood-bar-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: var(--text-secondary); }
+    .mood-track { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+    .mood-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--burgundy-terang), var(--primary)); transition: width 0.8s ease; }
+
+    .panel { padding: 22px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--text-secondary); }
+    th { color: var(--primary); font-weight: 700; font-size: 12px; }
+    .badge { padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .badge-ok { background: rgba(93, 184, 137, 0.16); color: var(--emerald); }
+    .badge-no { background: rgba(214, 114, 128, 0.16); color: var(--terracotta); }
+
+    .avatar-circle {
+      width: 86px; height: 86px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--primary); background: var(--burgundy-lembut);
+      display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: var(--primary);
+    }
+
+    .toast-banner { position: fixed; top: 20px; right: 24px; z-index: 99; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; background: #241317; border: 1px solid var(--primary); color: var(--text-white); }
+    .hidden { display: none !important; }
+    @media (max-width: 960px) { .layout { flex-direction: column; } .sidebar, .sidebar.collapsed { width: 100%; height: auto; position: static; } .toggle-sidebar-btn { display: none; } .hero-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" id="ambientLayer">
+    <div class="breathing-ring"></div>
+    <div class="orb-besar"></div>
+    <div class="orb-kecil"></div>
+  </div>
+
+  <div id="toastBox" class="toast-banner hidden"></div>
+
+  <!-- LOGIN ADMIN -->
+  <div id="loginView" class="login-wrap">
+    <div class="glass-card login-box muncul">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div class="pal-float" style="width:44px; height:44px; border-radius:22px; background:var(--burgundy-lembut); border:1px solid var(--border-burgundy); display:flex; align-items:center; justify-content:center; font-size:22px;">🧠</div>
+        <div>
+          <h2 style="margin:0; color:var(--primary); font-size:19px;">MoodPal Admin</h2>
+          <small style="color:var(--text-muted);">Panel Kontrol & Pemantauan</small>
+        </div>
+      </div>
+      <p style="color:var(--text-secondary); font-size:13px; line-height:1.5; margin-bottom:18px;">
+        Masuk dengan akun Administrator untuk mengelola sistem MoodPal.
+      </p>
+      <input type="email" id="emailInput" placeholder="Email Admin" />
+      <input type="password" id="passInput" placeholder="Kata Sandi" />
+      <button class="btn-gold" style="width:100%; padding:12px;" onclick="loginAdmin()">Masuk ke Dashboard</button>
+      <p id="loginErr" style="color:var(--terracotta); font-size:12px; margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD UTAMA -->
+  <div id="appView" class="layout hidden">
+    <aside class="glass-card sidebar muncul" id="sidebarEl">
+      <button class="toggle-sidebar-btn" onclick="toggleSidebar()" title="Kecilkan / Besarkan Menu">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <div class="brand-row">
+        <div class="pal-float" style="width:38px; height:38px; border-radius:19px; background:var(--burgundy-lembut); border:1px solid var(--border-burgundy); display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0;">🧠</div>
+        <div class="hide-collapsed">
+          <div style="font-weight:800; font-size:15px; color:var(--primary);">MoodPal</div>
+          <div id="adminInfo" style="font-size:11px; color:var(--text-muted);">Administrator</div>
+        </div>
+      </div>
+
+      <button class="nav-btn active" onclick="bukaTab('ringkasan', this)" title="Ringkasan">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+        <span class="hide-collapsed">Ringkasan</span>
+      </button>
+
+      <button class="nav-btn" onclick="bukaTab('pengguna', this)" title="Pengguna">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span class="hide-collapsed">Pengguna</span>
+      </button>
+
+      <button class="nav-btn" onclick="bukaTab('hobi', this)" title="Hobi & Mood">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <span class="hide-collapsed">Hobi & Mood</span>
+      </button>
+
+      <button class="nav-btn" onclick="bukaTab('aktivitas', this)" title="Rekomendasi">
+        <svg viewBox="0 0 24 24"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>
+        <span class="hide-collapsed">Rekomendasi</span>
+      </button>
+
+      <button class="nav-btn" onclick="bukaTab('interaksi', this)" title="Curhat & Jurnal">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span class="hide-collapsed">Curhat & Jurnal</span>
+      </button>
+
+      <button class="nav-btn" onclick="bukaTab('profil', this)" title="Profil Admin">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span class="hide-collapsed">Profil Admin</span>
+      </button>
+
+      <div style="margin-top:auto; padding-top:12px;">
+        <button class="btn-danger nav-btn" style="width:100%; color:#F3B4B9;" onclick="logoutAdmin()" title="Keluar">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span class="hide-collapsed">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="glass-card topbar muncul">
+        <div style="font-size:17px; font-weight:800;" id="greetingTitle">Halo, Administrator</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="status-pill"><span class="dot-live"></span> Online</div>
+          <button class="btn-soft" onclick="muatSemuaData()">Segarkan</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: RINGKASAN -->
+      <section id="tab-ringkasan" class="muncul">
+        <div class="hero-grid" style="margin-bottom:18px;">
+          <div class="glass-card hero-banner">
+            <div>
+              <small style="color:var(--primary); font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">Efektivitas Saran AI</small>
+              <h2 style="margin:6px 0 4px; font-size:20px;">Kepuasan Rekomendasi</h2>
+              <p style="margin:0; font-size:13px; color:var(--text-secondary); max-width:340px;">
+                Persentase saran kegiatan dari Pal yang dinilai membantu oleh pengguna.
+              </p>
+              <div class="hero-mini-stats" id="heroMiniStats"></div>
+            </div>
+            <div class="ring-wrap">
+              <svg width="106" height="106" viewBox="0 0 106 106">
+                <circle cx="53" cy="53" r="43" fill="none" stroke="rgba(243,239,234,0.08)" stroke-width="9" />
+                <circle id="ringCircle" cx="53" cy="53" r="43" fill="none" stroke="#E5A93C" stroke-width="9"
+                  stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="270"
+                  transform="rotate(-90 53 53)" style="transition: stroke-dashoffset 0.9s ease;" />
+              </svg>
+              <div class="ring-text">
+                <span id="ringPercent" style="font-size:20px; color:var(--primary);">0%</span>
+                <small style="font-size:10px; color:var(--text-muted);">Membantu</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:700; color:var(--terracotta); font-size:14px;">Deteksi Krisis</span>
+                <span class="badge badge-no">7 Hari</span>
+              </div>
+              <div id="krisisHeroNum" style="font-size:32px; font-weight:800; color:var(--terracotta); margin:8px 0 4px;">0</div>
+              <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">Otomatis diarahkan ke layanan bantuan darurat 119.</p>
+            </div>
+            <button class="btn-soft" style="margin-top:12px; width:100%;" onclick="bukaTab('interaksi', document.querySelectorAll('.nav-btn')[4])">
+              Lihat Detail Log
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-stats" id="statsGrid" style="margin-bottom:18px;"></div>
+
+        <div class="glass-card panel">
+          <h3 style="margin-top:0; margin-bottom:16px; font-size:15px;">Sebaran Mood Pengguna (30 Hari)</h3>
+          <div id="moodSebaranBars"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PENGGUNA -->
+      <section id="tab-pengguna" class="hidden">
+        <div class="glass-card panel">
+          <h3 style="margin-top:0; font-size:16px;">Data Pengguna (Kata Sandi Dilindungi)</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Nama</th><th>Email</th><th>Role</th><th>Hobi</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="userBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: HOBI & MOOD -->
+      <section id="tab-hobi" class="hidden">
+        <div class="glass-card panel" style="margin-bottom:18px;">
+          <h3 style="margin-top:0; font-size:16px;">Kelola Master Hobi</h3>
+          <div style="display:grid; grid-template-columns:1fr auto; gap:10px; margin-bottom:14px;">
+            <input id="hobiBaruInput" placeholder="Nama hobi baru..." style="margin:0;" />
+            <button class="btn-gold" onclick="tambahHobi()">Tambah</button>
+          </div>
+          <table>
+            <thead><tr><th>ID</th><th>Nama Hobi</th><th>Aksi</th></tr></thead>
+            <tbody id="hobiBody"></tbody>
+          </table>
+        </div>
+
+        <div class="glass-card panel">
+          <h3 style="margin-top:0; font-size:16px;">Kategori Mood (Skor 1 - 5)</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Nama Mood</th><th>Skor</th><th>Deskripsi</th></tr></thead>
+            <tbody id="moodBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: REKOMENDASI -->
+      <section id="tab-aktivitas" class="hidden">
+        <div class="glass-card panel" style="margin-bottom:18px;">
+                    <h3 style="margin-top:0; font-size:16px;">Tambah Saran Aktivitas</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <select id="aktHobiSelect"></select>
+            <input id="aktJudulInput" placeholder="Judul saran aktivitas..." />
+          </div>
+          <textarea id="aktDeskInput" rows="2" placeholder="Deskripsi singkat..."></textarea>
+          <div style="margin-bottom:14px;">
+            <small style="color:var(--primary); display:block; margin-bottom:8px; font-weight:700;">Mood yang Cocok:</small>
+            <div id="aktMoodCheckboxes" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+          </div>
+          <button class="btn-gold" onclick="tambahAktivitas()">Simpan Rekomendasi</button>
+        </div>
+
+        <div class="glass-card panel">
+          <h3 style="margin-top:0; font-size:16px;">Daftar Saran Aktivitas</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Hobi</th><th>Judul & Deskripsi</th><th>Mood Cocok</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="aktivitasBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: CURHAT & JURNAL -->
+      <section id="tab-interaksi" class="hidden">
+        <div class="glass-card panel" style="margin-bottom:18px;">
+          <h3 style="margin-top:0; font-size:16px; color:var(--terracotta);">Log Deteksi Krisis</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Pengguna</th><th>Email</th><th>Waktu</th></tr></thead>
+            <tbody id="krisisBody"></tbody>
+          </table>
+        </div>
+        <div class="glass-card panel" style="margin-bottom:18px;">
+          <h3 style="margin-top:0; font-size:16px;">Jurnal Pengguna Terbaru</h3>
+          <table>
+            <thead><tr><th>Pengguna</th><th>Tanggal</th><th>Mood</th><th>Judul & Isi</th></tr></thead>
+            <tbody id="jurnalBody"></tbody>
+          </table>
+        </div>
+        <div class="glass-card panel">
+          <h3 style="margin-top:0; font-size:16px;">Percakapan Curhat Terbaru</h3>
+          <table>
+            <thead><tr><th>Pengguna</th><th>Mood</th><th>Curhatan User</th><th>Balasan Pal</th></tr></thead>
+            <tbody id="curhatBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6: PROFIL ADMIN -->
+      <section id="tab-profil" class="hidden">
+        <div style="display:grid; grid-template-columns: 1fr 1.4fr; gap:18px;">
+          <div class="glass-card panel" style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+            <div id="adminAvatarBox" class="avatar-circle" style="margin-bottom:12px;">A</div>
+            <h3 id="profilNamaTeks" style="margin:0 0 4px;">Administrator</h3>
+            <small id="profilEmailTeks" style="color:var(--text-muted); margin-bottom:16px;">-</small>
+            <input type="file" id="fotoAdminInput" accept="image/*" class="hidden" onchange="uploadFotoAdmin(this)" />
+            <button class="btn-soft" onclick="document.getElementById('fotoAdminInput').click()">Ganti Foto Profil</button>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="glass-card panel">
+              <h3 style="margin-top:0; font-size:15px;">Ubah Nama Admin</h3>
+              <input id="profilNamaInput" placeholder="Nama lengkap admin" />
+              <button class="btn-gold" onclick="simpanNamaAdmin()">Simpan Nama</button>
+            </div>
+
+            <div class="glass-card panel">
+              <h3 style="margin-top:0; font-size:15px;">Ganti Kata Sandi</h3>
+              <input type="password" id="passLamaAdmin" placeholder="Kata sandi saat ini" />
+              <input type="password" id="passBaruAdmin" placeholder="Kata sandi baru (min. 8 karakter)" />
+              <button class="btn-gold" onclick="simpanPasswordAdmin()">Perbarui Kata Sandi</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function initParticles() {
+      const layer = document.getElementById('ambientLayer');
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = 4 + (i % 4);
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = (10 + ((i * 9) % 82)) + '%';
+        p.style.animationDuration = (7 + (i % 4) * 1.5) + 's';
+        p.style.animationDelay = -(i * 1.1) + 's';
+        layer.appendChild(p);
+      }
+    })();
+
+    const API = window.location.origin;
+    let token = localStorage.getItem('moodpal_admin_token') || '';
+
+    function toggleSidebar() {
+      document.getElementById('sidebarEl').classList.toggle('collapsed');
+    }
+
+    function showToast(teks) {
+      const el = document.getElementById('toastBox');
+      el.textContent = teks;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function animateNumber(el, target) {
+      const durasi = 600;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / durasi, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    async function apiFetch(path, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      if (!(opts.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(API + path, { ...opts, headers });
+      if (res.status === 204) return null;
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Terjadi kesalahan');
+      return data;
+    }
+
+    async function loginAdmin() {
+      const email = document.getElementById('emailInput').value.trim();
+      const password = document.getElementById('passInput').value;
+      const errEl = document.getElementById('loginErr');
+      errEl.textContent = '';
+      try {
+        const res = await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+        if (res.user.role !== 'admin') throw new Error('Akun ini bukan Administrator.');
+        token = res.access_token;
+        localStorage.setItem('moodpal_admin_token', token);
+        masukDashboard();
+      } catch (e) {
+        errEl.textContent = e.message;
+      }
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem('moodpal_admin_token');
+      token = '';
+      location.reload();
+    }
+
+    async function masukDashboard() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      await muatSemuaData();
+    }
+
+    function bukaTab(nama, btn) {
+      document.querySelectorAll('main section').forEach(s => {
+        s.classList.add('hidden');
+        s.classList.remove('muncul');
+      });
+      const target = document.getElementById('tab-' + nama);
+      target.classList.remove('hidden');
+      void target.offsetWidth;
+      target.classList.add('muncul');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderProfilAdmin(me) {
+      document.getElementById('adminInfo').textContent = me.email;
+      document.getElementById('greetingTitle').textContent = 'Halo, ' + me.nama;
+      document.getElementById('profilNamaTeks').textContent = me.nama;
+      document.getElementById('profilEmailTeks').textContent = me.email;
+      document.getElementById('profilNamaInput').value = me.nama;
+
+      const box = document.getElementById('adminAvatarBox');
+      if (me.foto_profil) {
+        box.outerHTML = `<img id="adminAvatarBox" src="${API + me.foto_profil}" class="avatar-circle" style="margin-bottom:12px;" />`;
+      } else {
+        box.textContent = (me.nama || 'A').charAt(0).toUpperCase();
+      }
+    }
+    async function muatSemuaData() {
+      try {
+        const [me, dash, users, hobis, moods, akts, jurnals, curhats, krisis] = await Promise.all([
+          apiFetch('/auth/me'),
+          apiFetch('/admin/dashboard'),
+          apiFetch('/admin/pengguna'),
+          apiFetch('/hobi'),
+          apiFetch('/mood'),
+          apiFetch('/admin/aktivitas?limit=100'),
+          apiFetch('/admin/jurnal'),
+          apiFetch('/admin/curhatan'),
+          apiFetch('/admin/krisis'),
+        ]);
+
+        renderProfilAdmin(me);
+
+        const totalFb = dash.feedback_membantu + dash.feedback_tidak_membantu;
+        const persenFb = totalFb > 0 ? Math.round((dash.feedback_membantu / totalFb) * 100) : 100;
+        const keliling = 270;
+        document.getElementById('ringPercent').textContent = persenFb + '%';
+        document.getElementById('ringCircle').style.strokeDashoffset = keliling - (keliling * persenFb) / 100;
+
+        document.getElementById('heroMiniStats').innerHTML = `
+          <div><div style="font-size:19px; font-weight:800; color:var(--primary);">${dash.total_rekomendasi_diberikan}</div><small style="color:var(--text-muted);">Diberikan</small></div>
+          <div><div style="font-size:19px; font-weight:800; color:var(--emerald);">${dash.feedback_membantu}</div><small style="color:var(--text-muted);">Membantu</small></div>
+          <div><div style="font-size:19px; font-weight:800;">${dash.total_rekomendasi_dipilih}</div><small style="color:var(--text-muted);">Dipilih</small></div>
+        `;
+
+        animateNumber(document.getElementById('krisisHeroNum'), dash.kejadian_krisis_7_hari);
+
+        document.getElementById('statsGrid').innerHTML = `
+          <div class="glass-card stat-card"><small style="color:var(--text-muted);">Total Pengguna</small><div class="stat-num" data-val="${dash.total_pengguna}">0</div><small style="color:var(--primary);">${dash.total_pengguna_aktif} aktif</small></div>
+          <div class="glass-card stat-card"><small style="color:var(--text-muted);">Total Curhatan</small><div class="stat-num" data-val="${dash.total_curhatan}">0</div><small style="color:var(--text-muted);">pesan AI</small></div>
+          <div class="glass-card stat-card"><small style="color:var(--text-muted);">Total Jurnal</small><div class="stat-num" data-val="${dash.total_jurnal}">0</div><small style="color:var(--text-muted);">catatan</small></div>
+          <div class="glass-card stat-card"><small style="color:var(--text-muted);">Saran Aktivitas</small><div class="stat-num" data-val="${dash.total_aktivitas}">0</div><small style="color:var(--text-muted);">katalog</small></div>
+        `;
+        document.querySelectorAll('.stat-num[data-val]').forEach(el => animateNumber(el, Number(el.dataset.val)));
+
+        document.getElementById('moodSebaranBars').innerHTML = dash.sebaran_mood_30_hari.map(m => `
+          <div class="mood-bar-row">
+            <div class="mood-bar-top">
+              <span style="font-weight:700; text-transform:capitalize; color:var(--text-white);">${m.mood}</span>
+              <span style="color:var(--primary); font-weight:700;">${m.jumlah} (${m.persentase}%)</span>
+            </div>
+            <div class="mood-track"><div class="mood-fill" style="width:${m.persentase}%"></div></div>
+          </div>
+        `).join('') || '<p style="color:var(--text-muted);">Belum ada data mood.</p>';
+
+        document.getElementById('userBody').innerHTML = users.map(u => `
+          <tr>
+            <td>${u.id}</td><td><b style="color:var(--text-white);">${u.nama}</b></td><td>${u.email}</td><td>${u.role}</td>
+            <td>${u.hobi.join(', ') || '-'}</td>
+            <td><span class="badge ${u.aktif ? 'badge-ok' : 'badge-no'}">${u.aktif ? 'Aktif' : 'Nonaktif'}</span></td>
+            <td>${u.role !== 'admin' ? `<button class="btn-soft" onclick="toggleUser(${u.id}, ${!u.aktif})">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>` : '-'}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('hobiBody').innerHTML = hobis.map(h => `
+          <tr><td>${h.id}</td><td><b style="color:var(--text-white);">${h.nama}</b></td><td><button class="btn-danger" onclick="hapusHobi(${h.id})">Hapus</button></td></tr>
+        `).join('');
+
+        document.getElementById('moodBody').innerHTML = moods.map(m => `
+          <tr><td>${m.id}</td><td><b style="color:var(--text-white);">${m.nama}</b></td><td>${m.skor}</td><td>${m.deskripsi || '-'}</td></tr>
+        `).join('');
+
+        document.getElementById('aktHobiSelect').innerHTML = hobis.map(h => `<option value="${h.id}">${h.nama}</option>`).join('');
+        document.getElementById('aktMoodCheckboxes').innerHTML = moods.map(m =>
+          `<label style="font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.05); padding:6px 12px; border-radius:10px; color:var(--text-white);">
+            <input type="checkbox" value="${m.id}" style="width:auto; margin:0;">${m.nama}
+          </label>`
+        ).join('');
+
+        document.getElementById('aktivitasBody').innerHTML = akts.items.map(a => `
+          <tr>
+            <td>${a.id}</td><td>${a.hobi.nama}</td>
+            <td><b style="color:var(--text-white);">${a.judul}</b><br><small style="color:var(--text-muted)">${a.deskripsi || ''}</small></td>
+            <td>${a.mood.map(m => m.nama).join(', ')}</td>
+            <td><span class="badge ${a.aktif ? 'badge-ok' : 'badge-no'}">${a.aktif ? 'Aktif' : 'Nonaktif'}</span></td>
+            <td><button class="btn-soft" onclick="toggleAktivitas(${a.id}, ${a.hobi.id}, '${a.judul.replace(/'/g, "\\'")}', '${(a.deskripsi || '').replace(/'/g, "\\'")}', ${JSON.stringify(a.mood.map(m => m.id))}, ${!a.aktif})">${a.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button></td>
+          </tr>
+        `).join('');
+
+        document.getElementById('krisisBody').innerHTML = krisis.map(k =>
+          `<tr><td>${k.id}</td><td><b style="color:var(--text-white);">${k.pengguna}</b></td><td>${k.email}</td><td>${k.dicatat_pada}</td></tr>`
+        ).join('') || '<tr><td colspan="4">Tidak ada kejadian krisis tercatat.</td></tr>';
+
+        document.getElementById('jurnalBody').innerHTML = jurnals.map(j =>
+          `<tr><td><b style="color:var(--text-white);">${j.pengguna}</b></td><td>${j.tanggal}</td><td>${j.mood}</td><td><b style="color:var(--text-white);">${j.judul}</b><br>${j.isi}</td></tr>`
+        ).join('') || '<tr><td colspan="4">Belum ada jurnal.</td></tr>';
+
+        document.getElementById('curhatBody').innerHTML = curhats.map(c =>
+          `<tr><td><b style="color:var(--text-white);">${c.pengguna}</b></td><td>${c.mood}</td><td>${c.teks}</td><td style="color:var(--text-muted)">${c.balasan_bot || '-'}</td></tr>`
+        ).join('') || '<tr><td colspan="4">Belum ada curhatan.</td></tr>';
+      } catch (e) {
+        showToast('Sesi habis atau error: ' + e.message);
+        logoutAdmin();
+      }
+    }
+
+    async function simpanNamaAdmin() {
+      const nama = document.getElementById('profilNamaInput').value.trim();
+      if (nama.length < 2) return showToast('Nama minimal 2 karakter');
+      try {
+        const me = await apiFetch('/auth/me', { method: 'PUT', body: JSON.stringify({ nama }) });
+        renderProfilAdmin(me);
+        showToast('Nama profil diperbarui');
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function uploadFotoAdmin(input) {
+      if (!input.files || !input.files[0]) return;
+      const fd = new FormData();
+      fd.append('foto', input.files[0]);
+      try {
+        const me = await apiFetch('/auth/me/foto', { method: 'POST', body: fd });
+        renderProfilAdmin(me);
+        showToast('Foto profil diperbarui');
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function simpanPasswordAdmin() {
+      const password_lama = document.getElementById('passLamaAdmin').value;
+      const password_baru = document.getElementById('passBaruAdmin').value;
+      if (!password_lama || password_baru.length < 8) return showToast('Sandi baru minimal 8 karakter');
+      try {
+        await apiFetch('/auth/me/password', { method: 'PUT', body: JSON.stringify({ password_lama, password_baru }) });
+        document.getElementById('passLamaAdmin').value = '';
+        document.getElementById('passBaruAdmin').value = '';
+        showToast('Kata sandi berhasil diperbarui');
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function toggleUser(id, aktif) {
+      await apiFetch(`/admin/pengguna/${id}/status?aktif=${aktif}`, { method: 'PUT' });
+      showToast('Status pengguna diperbarui');
+      muatSemuaData();
+    }
+
+    async function tambahHobi() {
+      const nama = document.getElementById('hobiBaruInput').value.trim();
+      if (!nama) return;
+      try {
+        await apiFetch('/admin/hobi', { method: 'POST', body: JSON.stringify({ nama }) });
+        document.getElementById('hobiBaruInput').value = '';
+        showToast('Hobi baru ditambahkan');
+        muatSemuaData();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function hapusHobi(id) {
+      if (!confirm('Hapus hobi ini?')) return;
+      try {
+        await apiFetch('/admin/hobi/' + id, { method: 'DELETE' });
+        showToast('Hobi dihapus');
+        muatSemuaData();
+      } catch (e) { showToast(e.message); }
+    }
+
+        async function tambahAktivitas() {
+      const hobi_id = Number(document.getElementById('aktHobiSelect').value);
+      const judul = document.getElementById('aktJudulInput').value.trim();
+      const deskripsi = document.getElementById('aktDeskInput').value.trim();
+      const mood_ids = Array.from(document.querySelectorAll('#aktMoodCheckboxes input:checked')).map(cb => Number(cb.value));
+      if (!judul || mood_ids.length === 0) return showToast('Isi judul aktivitas & pilih minimal 1 mood.');
+      try {
+        await apiFetch('/admin/aktivitas', { method: 'POST', body: JSON.stringify({ hobi_id, judul, deskripsi, aktif: true, mood_ids }) });
+        document.getElementById('aktJudulInput').value = '';
+        document.getElementById('aktDeskInput').value = '';
+        showToast('Rekomendasi aktivitas tersimpan');
+        muatSemuaData();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function toggleAktivitas(id, hobi_id, judul, deskripsi, mood_ids, aktif) {
+      await apiFetch('/admin/aktivitas/' + id, {
+        method: 'PUT',
+        body: JSON.stringify({ hobi_id, judul, deskripsi, aktif, mood_ids }),
+      });
+      showToast('Status aktivitas diperbarui');
+      muatSemuaData();
+    }
+
+    if (token) masukDashboard();
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,13 @@
+.env
+.env.*
+.env.gemini
+*.db
+*.db-journal
+firebase-credentials.json
+static/profil/
+uploads/
+klien_lama_anthropic.txt
+.venv/
+venv/
+__pycache__/
+.pytest_cache/

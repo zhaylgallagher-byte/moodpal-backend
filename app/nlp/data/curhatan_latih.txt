@@ -1,0 +1,282 @@
+# Dataset awal (ditulis manual untuk latihan). Format: label|kalimat
+# Ganti/tambah dengan curhatan nyata (dengan izin dan tanpa data pribadi) supaya model makin akurat.
+senang|hari ini seneng banget, nilai ujianku keluar dan hasilnya bagus
+senang|akhirnya skripsiku di-acc dosen pembimbing, lega dan bahagia banget
+senang|tadi ditraktir temen makan siang, mood-ku langsung naik
+senang|aku lagi semangat banget hari ini, semua kerjaan lancar
+senang|dapet kabar lolos beasiswa, rasanya pengen teriak saking senengnya
+senang|habis lari pagi badan segar dan pikiran ringan, hari ini terasa menyenangkan
+senang|ketemu sahabat lama setelah bertahun-tahun, hatiku hangat banget
+senang|hari ini aku merasa bangga sama diri sendiri karena berhasil presentasi tanpa gugup
+senang|weekend ini rencananya jalan-jalan sama keluarga, udah nggak sabar
+senang|akhirnya bisa tidur nyenyak dan bangun dengan perasaan tenang dan gembira
+senang|gaji pertama cair, senang bisa beliin ibu sesuatu
+senang|lagi happy banget, tadi ada yang muji hasil kerjaku
+senang|aku bersyukur banget hari ini semuanya berjalan sesuai rencana
+senang|kucingku akhirnya sembuh, lega dan senang sekali
+senang|baru selesai nonton konser band favorit, masih senyum-senyum sendiri
+senang|rasanya hidup lagi indah, aku lagi jatuh cinta
+senang|tugas kelompok selesai lebih cepat dari jadwal, kita semua kompak dan seneng
+senang|hari ini cuacanya cerah, aku ngerasa semangat dan penuh energi
+senang|dikasih kejutan ulang tahun sama temen-temen, terharu dan bahagia
+senang|proyekku dapat respon bagus dari klien, puas banget rasanya
+senang|akhirnya bisa naik motor sendiri ke kampus, bangga
+senang|mood-ku bagus banget pagi ini, sarapan enak dan lagu favorit diputar
+senang|ujian terakhir selesai, rasanya plong dan bahagia
+senang|hari ini aku tertawa sampai sakit perut sama temen-temen
+senang|diterima magang di perusahaan impian, nggak nyangka banget, senang luar biasa
+senang|aku lagi ngerasa damai dan bersyukur sama hidupku sekarang
+senang|adikku wisuda hari ini, bangga dan terharu lihat dia
+senang|akhirnya hutangku lunas, hati terasa ringan dan senang
+senang|tadi dapat pelukan hangat dari ibu, hatiku penuh rasa syukur
+senang|liburan ke pantai kemarin menyenangkan banget, masih kebawa happy-nya
+senang|hari ini produktif, semua daftar tugasku tercoret, puas banget
+senang|nemu kafe baru yang nyaman, kopinya enak, aku senang
+senang|pacarku ngasih bunga tanpa alasan, aku bahagia banget
+senang|akhirnya bisa main futsal lagi setelah sembuh, seru dan seneng
+senang|lagi excited banget buat acara besok, nggak sabar
+senang|hasil lab bagus semua, lega dan bersyukur
+senang|habis ngobrol sama temen lama, hatiku ringan dan senyum terus
+senang|aku berhasil ngelewatin hari yang berat dan sekarang rasanya bangga banget
+senang|seharian ketawa terus sama keluarga, hangat banget rasanya
+senang|dapat nilai A di mata kuliah yang kutakutkan, senengnya nggak ketulungan
+netral|hari ini biasa aja sih, nggak ada yang spesial
+netral|tadi kuliah dari pagi sampai siang, habis itu pulang
+netral|lagi nunggu bus di halte, belum ada yang terjadi
+netral|hari ini aku cuma di rumah, nonton video sambil makan
+netral|nggak ada yang bikin senang atau sedih hari ini, datar aja
+netral|tadi beli galon dan sabun di minimarket, terus nyuci baju
+netral|aku lagi ngerjain tugas pelan-pelan, nggak terburu-buru
+netral|cuaca hari ini mendung, aku rebahan sambil dengerin lagu
+netral|hari ini jadwalnya kuliah dua mata kuliah dan rapat organisasi
+netral|perasaanku stabil aja hari ini, nggak naik nggak turun
+netral|lagi minum kopi sambil buka laptop, kerjaan biasa
+netral|tadi sore jalan kaki ke warung, beli gorengan, lalu pulang
+netral|semuanya berjalan seperti biasa, tidak ada hal baru
+netral|aku baru bangun, belum mikirin apa-apa
+netral|hari ini cuma beres-beres kamar dan nyuci piring
+netral|aku ngerasa biasa saja, cuma ingin nyatet hari ini
+netral|tadi mampir ke perpustakaan pinjam dua buku
+netral|malam ini rencananya tidur lebih awal, besok ada kelas pagi
+netral|lagi di kereta menuju rumah, ngelihat pemandangan dari jendela
+netral|aku nggak terlalu mikirin apa-apa sekarang, pikiranku kosong tapi tenang
+netral|hari ini makan nasi goreng dua kali, sisanya biasa
+netral|aku lagi scrolling hp, nggak ada yang menarik
+netral|tadi ngobrol sebentar sama tetangga soal jadwal ronda
+netral|kerjaan hari ini standar, email dibalas dan laporan dikirim
+netral|lagi nunggu antrean di bank, lumayan panjang
+netral|sekarang aku lagi nyetrika baju sambil dengerin podcast
+netral|hari ini suasana hatiku netral, nggak ada keluhan
+netral|tadi ke kampus naik angkot, di jalan lancar
+netral|aku cuma mau nyatet kalau hari ini nggak terjadi apa-apa
+netral|sore ini hujan ringan, aku di kos aja
+netral|lagi baca-baca materi kuliah buat besok
+netral|tadi ikut kelas olahraga sebentar, lalu mandi
+netral|weekend ini belum ada rencana, lihat nanti aja
+netral|hari ini nggak ada kabar baik maupun buruk
+netral|aku makan siang di kantin, menunya seperti biasa
+netral|lagi merapikan file di laptop, lumayan banyak
+netral|baru selesai mandi, sekarang mau bikin teh
+netral|tadi malam tidur jam sebelas, bangun jam enam, normal
+netral|aku merasa baik-baik saja, hanya ingin bercerita sedikit
+netral|hari ini perasaannya biasa-biasa saja, tidak ada yang berubah
+bingung|aku bingung harus lanjut kuliah atau kerja dulu
+bingung|nggak tahu aku sebenarnya mau apa dalam hidup ini
+bingung|lagi galau milih jurusan, semua kelihatan menarik tapi aku takut salah pilih
+bingung|rasanya arah hidupku nggak jelas, aku ngerasa jalan di tempat
+bingung|aku nggak ngerti sama perasaanku sendiri, kadang suka kadang nggak
+bingung|harus milih antara dua tawaran kerja, dua-duanya bagus dan aku ragu
+bingung|kenapa ya aku nggak bisa ambil keputusan sederhana pun
+bingung|aku bingung dia sebenarnya suka aku atau cuma baik biasa
+bingung|semua orang kelihatan udah tahu mau ke mana, cuma aku yang masih bingung
+bingung|ragu banget mau pindah kota atau tetap di sini
+bingung|aku ngerasa linglung, nggak tahu harus mulai dari mana
+bingung|pusing mikirin masa depan, aku nggak punya gambaran sama sekali
+bingung|aku nggak yakin apakah keputusan kemarin itu benar
+bingung|galau banget, antara mau bertahan atau menyerah sama hubungan ini
+bingung|aku bingung harus cerita ke siapa soal masalah ini
+bingung|banyak pilihan tapi aku nggak tahu mana yang sesuai buat aku
+bingung|nggak ngerti kenapa aku merasa kosong dan nggak jelas akhir-akhir ini
+bingung|aku ragu sama kemampuanku sendiri, apa aku cocok di bidang ini
+bingung|lagi bimbang mau ikut organisasi lagi atau fokus kuliah
+bingung|aku bingung kenapa temanku tiba-tiba berubah sikap
+bingung|aku nggak tahu apa yang sebenarnya aku rasain sekarang
+bingung|rasanya kayak aku salah jurusan tapi nggak tahu harus ke mana
+bingung|bingung banget mau ngomong apa ke dosen soal revisi ini
+bingung|galau, aku pengen berubah tapi nggak tahu caranya
+bingung|aku lagi di persimpangan, pilihannya sama-sama berat
+bingung|kenapa ya semua terasa abu-abu, aku nggak bisa menentukan sikap
+bingung|aku bimbang antara ngejar mimpi atau ngikutin kemauan orang tua
+bingung|nggak tahu mau ngapain habis lulus, otak buntu
+bingung|aku merasa tersesat, nggak tahu tujuan hidupku apa
+bingung|apa aku harus maafin dia atau tinggalin aja, aku bingung banget
+bingung|ragu-ragu terus tiap mau mulai sesuatu
+bingung|aku nggak paham kenapa aku sering berubah pikiran
+bingung|lagi mikir keras soal tawaran itu tapi tetap nggak nemu jawabannya
+bingung|bingung mau beli laptop yang mana, semua punya kelebihan masing-masing dan aku nggak ngerti spesifikasinya
+bingung|rasanya aku nggak kenal diri sendiri akhir-akhir ini
+bingung|aku nggak tahu apakah ini cinta atau cuma nyaman
+bingung|aku bingung kenapa aku nggak semangat padahal nggak ada masalah
+bingung|tolong, aku nggak tahu harus ambil langkah apa selanjutnya
+bingung|aku bimbang banget soal pilihan ini, takut menyesal
+bingung|semua saran dari orang beda-beda dan aku makin nggak tahu harus ngikutin siapa
+lelah|capek banget hari ini, rasanya tenaga habis
+lelah|aku lelah mental, semuanya terasa menguras tenagaku
+lelah|udah seminggu begadang ngerjain tugas, badan remuk
+lelah|rasanya burnout, aku nggak punya energi buat ngapa-ngapain
+lelah|pulang kerja langsung ambruk di kasur, capek banget
+lelah|aku capek harus selalu terlihat baik-baik saja
+lelah|mata berat, kepala pusing, pengennya tidur seharian
+lelah|tiap hari rutinitas yang sama bikin aku kehabisan tenaga
+lelah|aku udah nggak kuat, badanku minta istirahat
+lelah|lelah banget ngurus organisasi sambil kuliah dan kerja paruh waktu
+lelah|kayaknya aku butuh liburan, capek sama semuanya
+lelah|energi sosialku habis, aku cuma pengen sendirian dan diam
+lelah|seharian meeting terus, sampai rumah rasanya lemas
+lelah|aku capek ngejar target yang nggak ada habisnya
+lelah|badan pegal semua, kurang tidur seminggu ini
+lelah|aku merasa drained setelah ngurusin acara kemarin
+lelah|nggak ada tenaga buat mandi sekalipun, aku capek banget
+lelah|lelah, aku cuma pengen rebahan dan nggak mikirin apa-apa
+lelah|kerja lembur lagi, rasanya nyawa udah tinggal setengah
+lelah|udah capek mikir, kepalaku penuh dan nggak mau diajak kerja lagi
+lelah|aku kelelahan ngurus adik-adik sambil kuliah daring
+lelah|semangatku habis, bukan karena sedih, tapi cuma capek banget
+lelah|tiap bangun pagi rasanya sudah capek duluan
+lelah|aku butuh istirahat panjang, tubuhku sudah protes
+lelah|seharian berdiri di toko, kakiku mau copot rasanya
+lelah|aku mulai kehilangan tenaga buat ngerjain skripsi, capek lahir batin
+lelah|pengen cuti dari semua tanggung jawab, aku capek
+lelah|habis ujian beruntun, otakku rasanya kosong dan lelah
+lelah|aku ngantuk dan lemas terus meskipun udah tidur banyak
+lelah|capek banget ngadepin orang seharian, pengen menghilang dulu
+lelah|udah paksain terus tapi sekarang tubuhku nggak mau diajak kompromi
+lelah|rasanya kayak baterai tinggal satu persen
+lelah|lelah fisik dan pikiran, aku cuma pengen tidur
+lelah|hari ini bener-bener terkuras, nggak ada tenaga tersisa
+lelah|aku capek dituntut terus, kapan boleh istirahat
+lelah|sepanjang minggu ini aku nggak sempat istirahat sama sekali, lemas banget
+lelah|tugas numpuk, aku udah di titik lelah banget
+lelah|aku nggak sakit, cuma capek dan butuh jeda
+lelah|sejak pagi belum duduk, sekarang badan nyeri semua
+lelah|jujur aku kehabisan tenaga, bahkan buat sekadar membalas pesan
+cemas|aku overthinking terus soal presentasi besok, jantungku deg-degan
+cemas|takut banget hasil ujianku jelek, nggak bisa tidur mikirinnya
+cemas|rasanya cemas tanpa alasan jelas, dada sesak
+cemas|gimana kalau aku gagal sidang, pikiranku muter terus
+cemas|aku panik, deadline tinggal besok dan belum selesai
+cemas|khawatir banget sama kesehatan ibu, takut kenapa-kenapa
+cemas|tangan gemetar tiap mau ngomong di depan orang
+cemas|aku takut dibandingin sama temen-temen, takut dianggap nggak mampu
+cemas|kepikiran terus omongan dia tadi, jangan-jangan aku salah ngomong
+cemas|jantungku berdebar kencang, aku gelisah dari tadi
+cemas|aku takut masa depanku nggak jelas dan nggak bakal sukses
+cemas|nggak tenang banget nungguin hasil wawancara
+cemas|overthinking tiap malam, mikirin hal yang belum tentu terjadi
+cemas|cemas banget mau ketemu dosen, takut dimarahin
+cemas|perutku mules tiap mikirin besok, kayaknya stres
+cemas|aku takut ditinggalin sama orang-orang yang kusayang
+cemas|gelisah, nggak bisa fokus, pikiran negatif datang terus
+cemas|tiba-tiba panik pas sendirian, napasku jadi pendek
+cemas|takut banget salah ambil keputusan dan menyesal nanti
+cemas|aku khawatir uang bulan ini nggak cukup sampai akhir bulan
+cemas|terus-terusan mikir skenario terburuk, aku nggak bisa berhenti
+cemas|deg-degan parah mau nyampein pendapat di rapat
+cemas|aku cemas kalau chat-ku nggak dibalas, kepikiran dia marah
+cemas|malam ini susah tidur karena kepikiran besok ujian
+cemas|rasanya ada yang nggak beres tapi aku nggak tahu apa, aku was-was
+cemas|aku takut ngecewain orang tua, tekanannya berat banget
+cemas|napasku sesak tiap inget tugas yang belum selesai
+cemas|aku was-was tiap pulang malam sendirian
+cemas|khawatir banget kalau aku nggak lulus tepat waktu
+cemas|pikiranku nggak mau diam, penuh kekhawatiran
+cemas|takut dikritik, jadi aku nggak berani posting hasil kerjaku
+cemas|aku nervous banget mau tampil besok, takut blank
+cemas|tadi pagi tiba-tiba panik, tanganku dingin dan keringetan
+cemas|aku terus ngecek hp nungguin kabar, gelisah banget
+cemas|rasanya cemas banget, takut ada hal buruk yang bakal terjadi
+cemas|sebelum tidur selalu kepikiran semua kesalahan yang pernah aku buat, nggak bisa berhenti
+cemas|aku takut orang lain menilai aku aneh
+cemas|gugup luar biasa, besok hari pertamaku kerja
+cemas|aku overthinking soal hubungan kita, takut dia mulai bosan
+cemas|dadaku terasa berat karena khawatir, aku butuh ketenangan
+sedih|aku sedih banget, tadi nangis di kamar sendirian
+sedih|putus sama pacar kemarin, hatiku hancur
+sedih|kangen almarhum nenek, rasanya kehilangan banget
+sedih|aku merasa kesepian, nggak ada yang ngerti aku
+sedih|kecewa banget sama diri sendiri, aku merasa gagal
+sedih|hari ini aku nangis tanpa sebab, dadaku terasa berat dan sedih
+sedih|sahabatku pindah jauh, aku merasa kosong tanpa dia
+sedih|aku merasa nggak berharga, nggak ada yang butuh aku
+sedih|rasanya sakit banget ditinggalin tanpa penjelasan
+sedih|aku sedih lihat orang tuaku kerja keras dan aku belum bisa bantu apa-apa
+sedih|gagal lagi di seleksi itu, aku patah hati sama mimpiku sendiri
+sedih|aku merasa sendirian di tengah keramaian
+sedih|hari ulang tahun tapi nggak ada yang ingat, sedih banget
+sedih|air mataku jatuh waktu denger lagu itu, aku kangen masa dulu
+sedih|aku kecewa sama teman yang kuanggap dekat, rasanya menyakitkan
+sedih|rasanya hampa dan murung seharian
+sedih|aku merasa bersalah banget dan sedih nggak bisa ada buat dia pas dia butuh
+sedih|kehilangan kucing kesayangan, rumah jadi sepi dan hatiku sedih
+sedih|aku iri sama orang lain yang kelihatan bahagia, aku merasa tertinggal dan sedih
+sedih|sedih banget lihat foto kita dulu, semuanya sudah berubah
+sedih|dia pergi dan nggak balik lagi, aku masih belum bisa terima
+sedih|aku merasa nggak ada yang peduli sama keadaanku
+sedih|hatiku remuk, usaha bertahun-tahun ternyata sia-sia
+sedih|aku sedih, rasanya semangat hidupku turun
+sedih|ditolak lagi, aku merasa nggak cukup baik buat siapa-siapa
+sedih|malam ini aku nangis lagi, kangen rumah
+sedih|rasanya kayak ada yang hilang dari diriku dan nggak bisa kembali
+sedih|aku terluka sama kata-katanya tadi, masih kepikiran dan sedih
+sedih|aku sedih banget karena nilaiku turun padahal udah berusaha keras
+sedih|kesepian banget di perantauan, nggak ada teman cerita
+sedih|kemarin pemakaman kakek, aku belum sanggup membicarakannya
+sedih|aku merasa dunia nggak adil, aku sedih dan lelah mengharap
+sedih|sakit hati lihat dia bahagia sama orang lain
+sedih|aku murung terus akhir-akhir ini, nggak ada yang bikin semangat
+sedih|aku sedih karena aku selalu jadi pihak yang ngalah
+sedih|tangisku pecah pas telepon ibu, aku kangen banget
+sedih|rasanya kecewa dan sedih, harapanku nggak jadi kenyataan
+sedih|aku merasa ditinggalkan oleh semua orang
+sedih|hatiku berat, aku sedih tapi nggak tahu harus cerita ke siapa
+sedih|hari ini mendung dan hatiku juga mendung, aku sedih
+marah|aku kesal banget sama dia, seenaknya aja ngomong kayak gitu
+marah|marah banget tadi, dosen nggak adil ngasih nilai
+marah|jengkel sama temen kelompok yang nggak mau kerja tapi minta nama
+marah|emosiku meledak pas dia bohongin aku
+marah|sebel banget, motorku diserempet orang dan dia kabur
+marah|aku benci diperlakukan seenaknya, pengen banget teriak
+marah|darahku mendidih pas baca komentar jahat itu
+marah|kesel, udah janji tapi dia nggak datang dan nggak ngabarin
+marah|aku muak sama sikap atasanku yang nggak menghargai kerja keras orang
+marah|pengen banting sesuatu rasanya, dongkol banget
+marah|dia ngingkarin janji lagi, aku udah nggak tahan
+marah|gemes sekaligus marah lihat orang yang main curang nggak dihukum
+marah|aku nggak terima diperlakukan nggak adil kayak gini
+marah|kenapa sih orang-orang nggak bisa jaga omongan, bikin emosi aja
+marah|aku kesal sama diri sendiri karena kemarin diam aja pas direndahkan
+marah|marah banget, barangku dipakai tanpa izin dan rusak
+marah|napasku memburu saking jengkelnya, aku butuh melampiaskan
+marah|bosku nyalahin aku padahal bukan salahku, aku geram
+marah|sebel dengan tetangga yang berisik tiap malam, nggak ada pengertian
+marah|aku dikhianati sahabat sendiri, marah dan kecewa sekali
+marah|tadi berantem sama adik, emosi aku naik terus
+marah|jengkel banget antreannya diserobot orang dengan santainya
+marah|aku benci kalau dibohongi, apalagi sama orang terdekat
+marah|pengen nonjok tembok rasanya, kesalnya nggak ketulungan
+marah|kesel, udah capek-capek bikin eh hasilnya diklaim orang lain
+marah|aku marah banget dituduh yang nggak aku lakukan
+marah|dongkol seharian gara-gara chat dia yang sok tahu
+marah|rasanya pengen ngamuk, kenapa selalu aku yang disalahin
+marah|dia ngomongin aku di belakang, aku nggak bisa tinggal diam
+marah|kesabaranku habis, udah berkali-kali dikasih tahu tapi nggak berubah
+marah|sebal banget sama aturan kampus yang ribet dan nggak masuk akal
+marah|aku naik darah lihat kelakuan mereka
+marah|emosi, wifi mati pas deadline, ditambah listrik padam
+marah|dia ketawa pas aku cerita masalahku, aku tersinggung banget dan marah
+marah|gondok parah, dia seenaknya batalin rencana di menit terakhir
+marah|aku murka dengan kebijakan yang merugikan kita semua
+marah|rasanya geram, pengen nyumpahin tapi ditahan
+marah|aku jengkel diremehkan terus, padahal aku juga berusaha
+marah|panas banget hati ini lihat dia pura-pura nggak salah
+marah|kenapa aku selalu harus ngalah, aku benar-benar kesal dan marah
